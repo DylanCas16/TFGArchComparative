@@ -6,7 +6,9 @@ import service_pb2
 import service_pb2_grpc
 import grpc
 import time
+import datetime
 import numpy as np
+from csv_utils import save_to_csv
 
 
 SERVER = "0.0.0.0:50000"
@@ -50,6 +52,10 @@ def benchmark_echo(stub, invocations=1000, excluded=10):
     print("  P95:     {:.3f} ms".format(np.percentile(rtts_ms, 95)))
     print("  P99:     {:.3f} ms".format(np.percentile(rtts_ms, 99)))
 
+    timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+    rows = [[timestamp, "grpc", "echo", round(v, 6)] for v in rtts_ms.tolist()]
+    save_to_csv("benchmark_echo.csv", rows)
+    
     return rtts_ms
 
 def benchmark_stream_once(stub):
@@ -115,6 +121,10 @@ def benchmark_stream(stub, total_runs=10):
     print("  P50:     {:.2f} ms".format(float(np.percentile(total, 50))))
     print("  P95:     {:.2f} ms".format(float(np.percentile(total, 95))))
     print("  P99:     {:.2f} ms".format(float(np.percentile(total, 99))))
+
+    timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+    rows = [[timestamp, "grpc", "stream", round(v, 6)] for v in inter.tolist()]
+    save_to_csv("benchmark_stream.csv", rows)
 
     return inter
 
