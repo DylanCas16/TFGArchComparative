@@ -1,0 +1,5 @@
+/home/gcsdev/proto/rest_proto/build/CMakeFiles/rebuild_cache.dir
+/home/gcsdev/proto/rest_proto/build/CMakeFiles/edit_cache.dir
+/home/gcsdev/proto/rest_proto/build/server/CMakeFiles/rebuild_cache.dir
+/home/gcsdev/proto/rest_proto/build/server/CMakeFiles/edit_cache.dir
+/home/gcsdev/proto/rest_proto/build/server/CMakeFiles/server.dir

@@ -1,0 +1,42 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/home/gcsdev/proto/rest_proto/server/main.cpp
+iostream
+-
+thread
+-
+csignal
+-
+server.hpp
+/home/gcsdev/proto/rest_proto/server/server.hpp
+
+/home/gcsdev/proto/rest_proto/server/server.cpp
+server.hpp
+/home/gcsdev/proto/rest_proto/server/server.hpp
+json-c12/json.h
+-
+cstring
+-
+cstdio
+-
+thread
+-
+chrono
+-
+iostream
+-
+
+/home/gcsdev/proto/rest_proto/server/server.hpp
+microhttpd.h
+-
+string
+-
+chrono
+-
+

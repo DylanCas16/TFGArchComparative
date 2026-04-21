@@ -1,0 +1,61 @@
+Performing C++ SOURCE FILE Test CMAKE_HAVE_LIBC_PTHREAD failed with the following output:
+Change Dir: /home/gcsdev/grpc-proto/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake cmTC_bd749/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_bd749.dir/build.make CMakeFiles/cmTC_bd749.dir/build
+gmake[1]: Entering directory `/home/gcsdev/grpc-proto/build/CMakeFiles/CMakeTmp'
+Building CXX object CMakeFiles/cmTC_bd749.dir/src.cxx.o
+/usr/bin/c++    -DCMAKE_HAVE_LIBC_PTHREAD   -std=c++11 -o CMakeFiles/cmTC_bd749.dir/src.cxx.o -c /home/gcsdev/grpc-proto/build/CMakeFiles/CMakeTmp/src.cxx
+Linking CXX executable cmTC_bd749
+/usr/bin/cmake3 -E cmake_link_script CMakeFiles/cmTC_bd749.dir/link.txt --verbose=1
+/usr/bin/c++   -DCMAKE_HAVE_LIBC_PTHREAD    CMakeFiles/cmTC_bd749.dir/src.cxx.o  -o cmTC_bd749 
+CMakeFiles/cmTC_bd749.dir/src.cxx.o: In function `main':
+src.cxx:(.text+0x2d): undefined reference to `pthread_create'
+src.cxx:(.text+0x39): undefined reference to `pthread_detach'
+src.cxx:(.text+0x45): undefined reference to `pthread_cancel'
+src.cxx:(.text+0x56): undefined reference to `pthread_join'
+src.cxx:(.text+0x6a): undefined reference to `pthread_atfork'
+collect2: error: ld returned 1 exit status
+gmake[1]: *** [cmTC_bd749] Error 1
+gmake[1]: Leaving directory `/home/gcsdev/grpc-proto/build/CMakeFiles/CMakeTmp'
+gmake: *** [cmTC_bd749/fast] Error 2
+
+
+Source file was:
+#include <pthread.h>
+
+void* test_func(void* data)
+{
+  return data;
+}
+
+int main(void)
+{
+  pthread_t thread;
+  pthread_create(&thread, NULL, test_func, NULL);
+  pthread_detach(thread);
+  pthread_cancel(thread);
+  pthread_join(thread, NULL);
+  pthread_atfork(NULL, NULL, NULL);
+  pthread_exit(NULL);
+
+  return 0;
+}
+
+Determining if the function pthread_create exists in the pthreads failed with the following output:
+Change Dir: /home/gcsdev/grpc-proto/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake cmTC_41be2/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_41be2.dir/build.make CMakeFiles/cmTC_41be2.dir/build
+gmake[1]: Entering directory `/home/gcsdev/grpc-proto/build/CMakeFiles/CMakeTmp'
+Building CXX object CMakeFiles/cmTC_41be2.dir/CheckFunctionExists.cxx.o
+/usr/bin/c++    -DCHECK_FUNCTION_EXISTS=pthread_create   -std=c++11 -o CMakeFiles/cmTC_41be2.dir/CheckFunctionExists.cxx.o -c /home/gcsdev/grpc-proto/build/CMakeFiles/CheckLibraryExists/CheckFunctionExists.cxx
+Linking CXX executable cmTC_41be2
+/usr/bin/cmake3 -E cmake_link_script CMakeFiles/cmTC_41be2.dir/link.txt --verbose=1
+/usr/bin/c++   -DCHECK_FUNCTION_EXISTS=pthread_create    CMakeFiles/cmTC_41be2.dir/CheckFunctionExists.cxx.o  -o cmTC_41be2  -lpthreads 
+/usr/bin/ld: cannot find -lpthreads
+collect2: error: ld returned 1 exit status
+gmake[1]: *** [cmTC_41be2] Error 1
+gmake[1]: Leaving directory `/home/gcsdev/grpc-proto/build/CMakeFiles/CMakeTmp'
+gmake: *** [cmTC_41be2/fast] Error 2
+
+
+
