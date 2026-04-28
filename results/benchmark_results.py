@@ -48,14 +48,20 @@ def plot_histogram(filename, title):
 
     for ax, protocol in zip(axes, protocols):
         v = np.array(groups[protocol], dtype=np.float64)
+        mean = np.mean(v)
+        p50 = np.percentile(v, 50)
         p95 = np.percentile(v, 95)
         p99 = np.percentile(v, 99)
         color = colors.get(protocol, "gray")
 
-        ax.hist(v, bins=50, alpha=0.6, color=color, label=protocol.upper())
-        ax.axvline(p95, color=color, linestyle="--", linewidth=1.5,
+        ax.hist(v, bins=50, alpha=0.6, color=color)
+        ax.axvline(mean, color="black", linestyle="--", linewidth=1.5,
+                   label="Mean ({:.2f} ms)".format(mean))
+        ax.axvline(p50, color="green", linestyle="--", linewidth=1.5,
+                   label="P50 ({:.2f} ms)".format(p50))
+        ax.axvline(p95, color="yellow", linestyle="--", linewidth=1.5,
                    label="P95 ({:.2f} ms)".format(p95))
-        ax.axvline(p99, color=color, linestyle=":",  linewidth=1.5,
+        ax.axvline(p99, color="orange", linestyle="--",  linewidth=1.5,
                    label="P99 ({:.2f} ms)".format(p99))
 
         ax.set_title(protocol.upper())
